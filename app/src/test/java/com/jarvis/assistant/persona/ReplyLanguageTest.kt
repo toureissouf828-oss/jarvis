@@ -23,6 +23,12 @@ class ReplyLanguageTest {
     }
 
     @Test
+    fun frenchModeListensInFrenchAndAnswersInFrench() {
+        assertEquals("fr-FR", ReplyLanguage.recognizerTag("fr", Locale.US))
+        assertTrue(JarvisService.chatPrompt("fr").contains("Réponds toujours en français"))
+    }
+
+    @Test
     fun chatPromptAsksForEnglishInBothModes() {
         val en = JarvisService.chatPrompt("en")
         val hi = JarvisService.chatPrompt("hi")

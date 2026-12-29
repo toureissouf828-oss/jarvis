@@ -11,11 +11,28 @@ object Lexicon {
     private val AM_PM = Regex("""\b([ap])\.\s?m\b\.?""")
     private val PUNCTUATION = Regex("""[^\p{L}\p{M}\p{N}:+\s]""")
     private val LEADING_PHRASES = listOf("can you", "could you", "would you", "will you", "can u")
-    private val LEADING = setOf("hey", "hi", "ok", "okay", "jarvis", "please", "plz", "pls", "kindly", "zara", "jara", "mujhe")
-    private val TRAILING = setOf("please", "plz", "pls", "na", "yaar", "jaldi", "now", "abhi")
+    private val LEADING = setOf("hey", "hi", "ok", "okay", "jarvis", "please", "plz", "pls", "kindly", "zara", "jara", "mujhe", "stp")
+    private val TRAILING = setOf("please", "plz", "pls", "na", "yaar", "jaldi", "now", "abhi", "stp")
 
     /** Devanagari spellings are matched without nukta, so keys and input go through [devKey]. */
     private fun devKey(s: String) = Normalizer.normalize(s, Normalizer.Form.NFD).replace("\u093C", "")
+
+    /** French accents folded to plain letters, so "écran" and "ecran" match the same pattern. */
+    private val FRENCH_ACCENTS = mapOf('é' to 'e', 'è' to 'e', 'ê' to 'e', 'ë' to 'e', 'à' to 'a', 'â' to 'a', 'ä' to 'a', 'î' to 'i', 'ï' to 'i', 'ô' to 'o', 'ö' to 'o', 'ù' to 'u', 'û' to 'u', 'ü' to 'u', 'ç' to 'c', 'ÿ' to 'y')
+
+    private fun foldFrenchAccents(s: String): String {
+        val pre = s.map { FRENCH_ACCENTS[it] ?: it }.joinToString("")
+        val decomposed = Normalizer.normalize(pre, Normalizer.Form.NFD)
+        return buildString {
+            var prevLatin = false
+            for (c in decomposed) {
+                // Drop a combining mark only when it follows a Latin letter (é -> e); Devanagari matras stay.
+                if (c.category == CharCategory.NON_SPACING_MARK && prevLatin) continue
+                append(c)
+                prevLatin = c in 'a'..'z' || c in 'A'..'Z'
+            }
+        }
+    }
 
     private val WORDS: Map<String, String> = mapOf(
         // verbs and helpers
@@ -53,7 +70,7 @@ object Lexicon {
 
     /** Lower-case, no punctuation, Devanagari words and digits turned into Roman, single spaces. */
     fun normalize(raw: String): String {
-        var t = devKey(raw.lowercase())
+        var t = devKey(foldFrenchAccents(raw.lowercase()))
         t = buildString(t.length) {
             for (c in t) {
                 val d = DEVANAGARI_DIGITS.indexOf(c)
@@ -68,6 +85,7 @@ object Lexicon {
     /** [normalize] plus politeness words dropped from the start and end ("hey jarvis, can you open youtube please"). */
     fun clean(raw: String): String {
         val words = normalize(raw).split(' ').filter { it.isNotEmpty() }.toMutableList()
+        if (words.take(4) == listOf("s", "il", "te", "plait")) repeat(4) { words.removeAt(0) }
         var changed = true
         while (changed && words.isNotEmpty()) {
             changed = false
@@ -81,6 +99,7 @@ object Lexicon {
             }
         }
         while (words.isNotEmpty() && words.last() in TRAILING) words.removeAt(words.lastIndex)
+        while (words.size >= 4 && words.takeLast(4) == listOf("s", "il", "te", "plait")) repeat(4) { words.removeAt(words.lastIndex) }
         return words.joinToString(" ")
     }
 

@@ -84,12 +84,12 @@ class LocalServerManager(context: Context, private val settings: Settings) {
 
     /** One sentence for the user about why the local model is not available. */
     fun explainFailure(): String = when (lastStart) {
-        StartResult.NO_TERMUX -> "Termux isn't installed, so I can't start the local model."
-        StartResult.NO_PERMISSION -> "Jarvis needs the Termux 'run commands' permission to start the local model."
-        StartResult.DISABLED -> "The local model isn't running and auto-start is off."
+        StartResult.NO_TERMUX -> "Termux n'est pas installé, donc je ne peux pas démarrer le modèle local."
+        StartResult.NO_PERMISSION -> "Jarvis a besoin de l'autorisation Termux « exécuter des commandes » pour démarrer le modèle local."
+        StartResult.DISABLED -> "Le modèle local ne tourne pas et le démarrage automatique est désactivé."
         StartResult.FAILED, StartResult.SENT, StartResult.THROTTLED ->
-            "The local model didn't start. Run the Termux setup once, as described in the install notes."
-        null -> "The local model isn't running."
+            "Le modèle local n'a pas démarré. Fais la configuration Termux une fois, comme décrit dans les notes d'installation."
+        null -> "Le modèle local ne tourne pas."
     }
 
     companion object {

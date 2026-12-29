@@ -65,7 +65,7 @@ class Speaker(context: Context, private val offlineOnly: Boolean = false) {
             measurable = true
             cloud.speak(config, text, settings.voiceSpeed, onDone) { speakLocally(text, onDone) }
         } else {
-            if (config != null) configurationError = "Update the voice server address to use HTTPS."
+            if (config != null) configurationError = "Mets à jour l'adresse du serveur de voix pour utiliser HTTPS."
             speakLocally(text, onDone)
         }
     }
@@ -88,8 +88,8 @@ class Speaker(context: Context, private val offlineOnly: Boolean = false) {
         speakingWithKokoro = false
         speakingWithSystem = true
         measurable = false
-        // Replies are in English, so read them with an English voice whatever the phone's language is.
-        system.locale = java.util.Locale.forLanguageTag(ReplyLanguage.englishTag())
+        // Replies are in French, so read them with a French voice whatever the phone's language is.
+        system.locale = java.util.Locale.forLanguageTag("fr-FR")
         system.speak(text, onDone)
     }
 

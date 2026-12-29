@@ -47,7 +47,7 @@ class AiRouter(
     override fun ready(profile: ModelProfile, hasAlternative: Boolean, status: (String) -> Unit): Boolean {
         if (profile.runtimeClient != null) return builtinReady(hasAlternative, status)
         if (settings.aiMode == AiMode.OFFLINE || !Endpoints.secure(profile.toConfig().baseUrl)) {
-            status("This model needs a trusted HTTPS address and an online mode.")
+            status("Ce modèle a besoin d'une adresse HTTPS de confiance et d'un mode en ligne.")
             return false
         }
         if (!Endpoints.isLoopback(profile.baseUrl)) return true
@@ -68,13 +68,13 @@ class AiRouter(
         val rt = runtime ?: return false
         if (!rt.hasModel()) {
             if (settings.aiMode == AiMode.OFFLINE) {
-                status("Download the on-device model in Settings to use Offline mode.")
+                status("Télécharge le modèle sur l'appareil dans les Réglages pour utiliser le mode hors ligne.")
                 return false
             }
             // Only download it unasked when it is the only brain Jarvis has; as a fallback it waits until it is wanted.
             if (!hasCloudModel()) {
                 rt.startDownloadIfNeeded(settings.downloadModelOnMobile)
-                status(rt.status.detail.ifBlank { "The on-device model is still downloading." })
+                status(rt.status.detail.ifBlank { "Le modèle sur l'appareil est encore en cours de téléchargement." })
             }
             return false
         }
@@ -87,7 +87,7 @@ class AiRouter(
             }
             return false
         }
-        status("Starting my on-device model…")
+        status("Je démarre mon modèle sur l'appareil…")
         return rt.ensureRunning()
     }
 

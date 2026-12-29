@@ -42,7 +42,7 @@
     <string name="setup_banner">Jarvis still needs: %1$s. Tap to finish setup.</string>
     <string name="needs_mic">Jarvis needs microphone permission first.</string>
     <string name="settings_title">Settings</string>
-    <string name="kokoro_voice_tip">Voice: George and Lewis sound most like the films</string>
+    <string name="kokoro_voice_tip">Voice: Siwis, the French voice of Jarvis</string>
     <string name="cloud_voice_note">Needs an internet connection. If the voice can\'t be reached, Jarvis uses Kokoro or the phone\'s voice instead.</string>
     <string name="preview_voice">Preview voice</string>
     <string name="section_listening">Listening</string>
@@ -103,8 +103,9 @@
     <string name="mode_auto">Auto</string>
     <string name="mode_online">Online</string>
     <string name="mode_offline">Offline</string>
-    <string name="lang_en">English · offline</string>
+    <string name="lang_en">English · Google</string>
     <string name="lang_hi">Hindi / Hinglish · Google</string>
+    <string name="lang_fr">French · offline</string>
     <string name="runtime_unsupported">This build has no on-device runtime. The model in Termux or your cloud models are used instead.</string>
     <string name="runtime_downloading_percent">Downloading the on-device model: %1$d%% (%2$s)</string>
     <string name="runtime_downloading">Downloading the on-device model… (%1$s)</string>
@@ -123,7 +124,8 @@
     <string name="mode_online_hint">Cloud models first, the on-phone model if the internet is down.</string>
     <string name="mode_offline_hint">Only the on-phone model answers. Nothing leaves your phone.</string>
     <string name="lang_hi_hint">Uses Google speech recognition (needs the Google app; it may use the internet). Wake word still works offline. Replies are spoken in English.</string>
-    <string name="lang_en_hint">Offline recognition on your phone. English only.</string>
+    <string name="lang_en_hint">Uses Google speech recognition (needs the Google app; it may use the internet). Wake word still works offline. Replies are spoken in English.</string>
+    <string name="lang_fr_hint">Offline recognition on your phone. French only.</string>
     <string name="models_title">Models</string>
     <string name="models_intro">Jarvis uses your primary model (★). Tap a model to edit it or make it primary.</string>
     <string name="no_models">No models yet</string>
@@ -184,7 +186,7 @@
     <string name="continue_anyway">Continue anyway</string>
     <string name="ob_dl_title">Ears and a voice</string>
     <string name="ob_dl_body">Three downloads that run entirely on your phone: the \"Hey Jarvis\" listener, speech recognition for your commands, and Kokoro, a natural-sounding voice. Use Wi-Fi if you can. You can carry on while they download.</string>
-    <string name="download_all">Download all (175 MB)</string>
+    <string name="download_all">Download all (550 MB)</string>
     <string name="ob_model_title">Connect my brain</string>
     <string name="ob_model_body_none">Choose the AI that does the thinking: Claude, OpenAI, or a model on your own computer with LM Studio or Ollama. You can add more later and pick a primary one.</string>
     <string name="ob_model_body">I\'ll think with %1$s. You can add more models and change the primary one on the Models page.</string>
@@ -200,9 +202,9 @@
     <string name="item_wake_title">Wake word</string>
     <string name="item_wake_sub">Offline \"Hey Jarvis\" detector · 17 MB</string>
     <string name="item_speech_title">Speech recognition</string>
-    <string name="item_speech_sub">Understands your commands offline · 57 MB</string>
+    <string name="item_speech_sub">Understands your commands offline · 380 MB</string>
     <string name="item_voice_title">Kokoro voice</string>
-    <string name="item_voice_sub">Natural on-device voice · 100 MB</string>
+    <string name="item_voice_sub">Natural on-device voice · 130 MB</string>
     <string name="toast_a11y">Tap \"Installed apps\" (or \"Downloaded apps\"), then \"Jarvis phone control\", and switch it on.</string>
     <string name="toast_battery">Find Jarvis in the list and set it to \"Don\'t optimise\" or \"Unrestricted\".</string>
     <string name="unpacking">Unpacking…</string>

@@ -38,14 +38,14 @@ object CrashReporter {
             exit.reason == ApplicationExitInfo.REASON_CRASH || exit.reason == ApplicationExitInfo.REASON_ANR
         if (!crashed || exit.timestamp <= prefs(context).getLong("seen", 0)) return null
         val kind = when (exit.reason) {
-            ApplicationExitInfo.REASON_CRASH_NATIVE -> "Native crash"
-            ApplicationExitInfo.REASON_ANR -> "App not responding"
-            else -> "Crash"
+            ApplicationExitInfo.REASON_CRASH_NATIVE -> "Plantage natif"
+            ApplicationExitInfo.REASON_ANR -> "L'appli ne répond pas"
+            else -> "Plantage"
         }
         val trace = if (exit.reason == ApplicationExitInfo.REASON_ANR)
             runCatching { exit.traceInputStream?.bufferedReader()?.readText()?.take(6000) }.getOrNull().orEmpty() else ""
-        return header(context) + "$kind at ${fmt(exit.timestamp)}\nProcess: ${exit.processName}\n" +
-            "Details: ${exit.description ?: "none"}\nStatus: ${exit.status}\n" + (if (trace.isNotEmpty()) "\n$trace" else "")
+        return header(context) + "$kind à ${fmt(exit.timestamp)}\nProcessus : ${exit.processName}\n" +
+            "Détails : ${exit.description ?: "aucun"}\nStatut : ${exit.status}\n" + (if (trace.isNotEmpty()) "\n$trace" else "")
     }
 
     fun dismiss(context: Context) {
@@ -55,8 +55,8 @@ object CrashReporter {
 
     private fun header(context: Context): String {
         val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull()
-        return "Jarvis $version crash report\nPhone: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n" +
-            "Time: ${fmt(System.currentTimeMillis())}\n"
+        return "Rapport de plantage Jarvis $version\nTéléphone : ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n" +
+            "Heure : ${fmt(System.currentTimeMillis())}\n"
     }
 
     private fun fmt(t: Long) = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date(t))

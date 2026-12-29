@@ -51,7 +51,7 @@ class CloudVoice(client: OkHttpClient = OkHttpClient()) {
                 main.post {
                     if (!AudioOut.isCurrent(ticket)) return@post
                     picked.onSuccess { speak(config.copy(model = it), text, speed, onDone, onFail) }.onFailure {
-                        val error = "${name(config)}: couldn't pick a speech model. ${it.message.orEmpty()}".trim()
+                        val error = "${name(config)} : impossible de choisir un modèle de voix. ${it.message.orEmpty()}".trim()
                         lastError = error
                         onFail(error)
                     }
@@ -64,7 +64,7 @@ class CloudVoice(client: OkHttpClient = OkHttpClient()) {
         } catch (e: Exception) {
             main.post {
                 if (AudioOut.isCurrent(ticket)) {
-                    val error = "Couldn't request speech from ${name(config)}: ${e.message}"
+                    val error = "Impossible de demander la voix à ${name(config)} : ${e.message}"
                     lastError = error
                     onFail(error)
                 }
@@ -77,7 +77,7 @@ class CloudVoice(client: OkHttpClient = OkHttpClient()) {
         val timeout = Runnable {
             if (AudioOut.isCurrent(ticket) && waitingForAudio.compareAndSet(true, false)) {
                 c.cancel()
-                val error = "${name(config)} didn't send audio in time."
+                val error = "${name(config)} n'a pas envoyé l'audio à temps."
                 lastError = error
                 onFail(error)
             }
@@ -92,14 +92,14 @@ class CloudVoice(client: OkHttpClient = OkHttpClient()) {
                     } else if (config.id == "gemini") {
                         // Gemini sends the whole clip at once, as base64 inside JSON.
                         val (pcm, clipRate) = geminiAudio(response.body?.string().orEmpty())
-                        if (pcm.isEmpty()) "${name(config)} returned no audio."
+                        if (pcm.isEmpty()) "${name(config)} n'a renvoyé aucun audio."
                         else {
                             if (!waitingForAudio.compareAndSet(true, false) || !AudioOut.isCurrent(ticket)) return@execute
                             play(pcm.inputStream(), clipRate ?: rate, ticket, c)
                             null
                         }
                     } else if (response.body?.source()?.request(2) != true) {
-                        "${name(config)} returned no audio."
+                        "${name(config)} n'a renvoyé aucun audio."
                     } else {
                         // One complete 16-bit PCM sample is buffered. The rest can arrive at playback speed.
                         if (!waitingForAudio.compareAndSet(true, false) || !AudioOut.isCurrent(ticket)) return@execute
@@ -110,7 +110,7 @@ class CloudVoice(client: OkHttpClient = OkHttpClient()) {
             } catch (e: Exception) {
                 if (!AudioOut.isCurrent(ticket) || c.isCanceled()) return@execute
                 Log.w(TAG, "cloud voice failed", e)
-                "Couldn't reach ${name(config)}: ${e.message ?: e.javaClass.simpleName}"
+                "Impossible de joindre ${name(config)} : ${e.message ?: e.javaClass.simpleName}"
             } finally {
                 waitingForAudio.set(false)
                 main.removeCallbacks(timeout)
@@ -148,7 +148,7 @@ class CloudVoice(client: OkHttpClient = OkHttpClient()) {
         val preset = com.jarvis.assistant.CLOUD_VOICES.first { it.id == c.id }
         require(com.jarvis.assistant.ai.Endpoints.secure(c.baseUrl) &&
             (preset.editableUrl || com.jarvis.assistant.ai.Endpoints.sameOrigin(c.baseUrl, preset.defaultBaseUrl))) {
-            "Use a trusted HTTPS voice endpoint."
+            "Utilise un endpoint de voix HTTPS de confiance."
         }
         val json = "application/json".toMediaType()
         return when (c.id) {
@@ -218,10 +218,10 @@ class CloudVoice(client: OkHttpClient = OkHttpClient()) {
                 ?: o.optString("detail").takeIf { it.isNotBlank() }
         }.getOrNull() ?: body.take(160)
         val hint = when (code) {
-            401, 403 -> "check the API key"
-            402 -> "the account is out of credit"
-            404 -> "check the voice ID and model"
-            429 -> "too many requests; try again shortly"
+            401, 403 -> "vérifie la clé API"
+            402 -> "le compte n'a plus de crédit"
+            404 -> "vérifie l'ID de la voix et le modèle"
+            429 -> "trop de requêtes ; réessaie dans un moment"
             else -> "error $code"
         }
         return "${name(c)}: $hint. $detail".trim()

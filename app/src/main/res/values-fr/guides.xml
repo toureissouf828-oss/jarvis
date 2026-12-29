@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_topics">Essaie « montre-moi comment changer la taille du texte », « utilise le mode sombre », ou « change les notifications de Horloge ».</string>
+    <string name="guide_name_app">Nomme l\'appli que tu veux changer. Par exemple, « Montre-moi comment changer les notifications de Horloge ».</string>
+    <string name="guide_dark">Appuie sur le contrôle Thème sombre en surbrillance pour changer son réglage.</string>
+    <string name="guide_dark_find">Fais défiler jusqu\'à Thème sombre ou Mode sombre dans Affichage.</string>
+    <string name="guide_font_page">Appuie sur la ligne en surbrillance pour ouvrir les réglages de taille de texte.</string>
+    <string name="guide_font_find">Cherche Taille de police ou Taille d\'affichage et texte. Fais défiler si besoin.</string>
+    <string name="guide_font_slider">Glisse le curseur Taille de police en surbrillance jusqu\'à ce que l\'aperçu soit agréable à lire.</string>
+    <string name="guide_notifications">Appuie sur l\'interrupteur en surbrillance pour autoriser ou couper les notifications de cette appli.</string>
+    <string name="guide_notifications_find">Cherche l\'interrupteur principal des notifications de cette appli.</string>
+    <string name="guide_changed">Réglage changé. Tu peux le modifier à nouveau sur cet écran.</string>
+    <string name="guide_unavailable">Je n\'ai pas pu ouvrir cette page de réglages sur ce téléphone.</string>
+    <string name="guide_ended">Guide terminé.</string>
+</resources>

@@ -25,6 +25,17 @@ object MemoryIntentParser {
     private val PHRASE_EN = Regex("""^(?:when|if|whenever) i (?:say|said) ["“']?(.+?)["”']?,?\s+(?:i|what i) mean(?:t)?\s+["“']?(.+?)["”']?[.!]?$""", OPT)
     private val PHRASE_HI = Regex("""^(?:jab main|jab maine|jab)\s+(.+?)\s+(?:bolun|bolu|bolta hoon|bolta hu|kahun|kahu)(?:\s+to)?\s+mera matlab\s+(.+?)\s+(?:hota hai|hai|hota)[.!]?$""", OPT)
     private val TEACH_HI_MATLAB = Regex("""^(.+?)\s+ka matlab\s+(.+?)\s+(?:app\s+)?hai[.!]?$""", OPT)
+    private val TEACH_FR = Regex(
+        """^(?:quand|si) je dis\s+["“']?(.+?)["”']?,?\s+(?:ouvre|lance|d[eé]marre)\s+(?:l['’]appli\s+)?["“']?(.+?)["”']?[.!]?$""",
+        OPT,
+    )
+    private val PHRASE_FR = Regex("""^quand je dis\s+["“']?(.+?)["”']?,?\s+je veux dire\s+["“']?(.+?)["”']?[.!]?$""", OPT)
+    private val REMEMBER_FR = Regex("""^(?:s'il te pla[iî]t )?(?:souviens-toi|rappelle-toi|note|n'oublie pas)(?: que)?[,:]?\s+(.+)$""", OPT)
+    private val FORGET_FR = Regex("""^(?:s'il te pla[iî]t )?(?:oublie|supprime|efface)(?: la| le| les| l)?(?: m[eé]moire| note)?(?: [aà] propos de| que| de)?\s+(.+)$""", OPT)
+    private val LIST_FR = Regex(
+        """^(?:qu'est-ce que tu (?:te souviens|retiens)|qu est ce que tu retiens|montre-moi (?:tes |ta )?(?:m[eé]moire|notes)|liste (?:tes |ta )?(?:m[eé]moire|notes))[?.!]?$""",
+        OPT,
+    )
 
     private val REMEMBER = Regex("""^(?:please\s+)?(?:remember|note|keep in mind|don't forget|dont forget)(?:\s+that)?[,:]?\s+(.+)$""", OPT)
     private val REMEMBER_HI = Regex("""^(?:yaad rakho|yaad rakhna|yaad kar lo|yaad rakh lo)(?:\s+ki)?[,:]?\s+(.+)$""", OPT)
@@ -35,8 +46,8 @@ object MemoryIntentParser {
             """list (?:my )?memories|tum kya yaad rakhte ho|meri memory dikhao|kya kya yaad hai)[?.!]?$""",
         OPT,
     )
-    private val STYLE_TOPIC = Regex("""\b(short|brief|concise|detailed|long answers?|hindi|hinglish|english|formal|casual|simple|one line)\b""", OPT)
-    private val STYLE_CUE = Regex("""\b(prefer|like|want|answers?|repl(?:y|ies)|respond|speak|talk|pasand|chahiye|bolo)\b""", OPT)
+    private val STYLE_TOPIC = Regex("""\b(short|brief|concise|detailed|long answers?|hindi|hinglish|english|formal|casual|simple|one line|français|francais)\b""", OPT)
+    private val STYLE_CUE = Regex("""\b(prefer|like|want|answers?|repl(?:y|ies)|respond|speak|talk|pasand|chahiye|bolo|réponds|reponds|parle)\b""", OPT)
     private val FORGET_VAGUE = setOf("it", "that", "this", "everything", "all", "anything")
     private val EMPTY_FACTS = setOf("that", "this", "it", "me", "ki", "to")
 
@@ -48,8 +59,9 @@ object MemoryIntentParser {
         teach(s)?.let { return it }
         FORGET.matchEntire(s)?.groupValues?.get(1)?.let { return forget(it) }
         FORGET_HI.matchEntire(s)?.groupValues?.get(1)?.let { return forget(it) }
-        if (LIST.matches(s)) return MemoryIntent.ListAll
-        val fact = (REMEMBER.matchEntire(s) ?: REMEMBER_HI.matchEntire(s))?.groupValues?.get(1)?.trim() ?: return null
+        FORGET_FR.matchEntire(s)?.groupValues?.get(1)?.let { return forget(it) }
+        if (LIST.matches(s) || LIST_FR.matches(s)) return MemoryIntent.ListAll
+        val fact = (REMEMBER.matchEntire(s) ?: REMEMBER_HI.matchEntire(s) ?: REMEMBER_FR.matchEntire(s))?.groupValues?.get(1)?.trim() ?: return null
         teach(fact)?.let { return it }
         val text = fact.replace(Regex("\\s+"), " ").trimEnd('.', '!', ' ')
         if (text.length < 3 || text.lowercase() in EMPTY_FACTS) return null
@@ -58,13 +70,13 @@ object MemoryIntentParser {
     }
 
     private fun teach(s: String): MemoryIntent? {
-        (PHRASE_EN.matchEntire(s) ?: PHRASE_HI.matchEntire(s))?.let { p ->
+        (PHRASE_EN.matchEntire(s) ?: PHRASE_HI.matchEntire(s) ?: PHRASE_FR.matchEntire(s))?.let { p ->
             val phrase = clean(p.groupValues[1]); val meaning = clean(p.groupValues[2])
             if (phrase.isNotEmpty() && meaning.isNotEmpty() && phrase.split(' ').size <= 4 && meaning.split(' ').size <= 6) {
                 return MemoryIntent.TeachPhrase(phrase, meaning)
             }
         }
-        val m = TEACH_WHEN.matchEntire(s) ?: TEACH_MEANS.matchEntire(s) ?: TEACH_HI.matchEntire(s) ?: TEACH_HI_MATLAB.matchEntire(s)
+        val m = TEACH_WHEN.matchEntire(s) ?: TEACH_MEANS.matchEntire(s) ?: TEACH_HI.matchEntire(s) ?: TEACH_HI_MATLAB.matchEntire(s) ?: TEACH_FR.matchEntire(s)
             ?: return null
         val phrase = clean(m.groupValues[1])
         val target = clean(m.groupValues[2])

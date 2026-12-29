@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit
  * Kokoro-82M neural voice, run on the phone with sherpa-onnx. Kept light:
  * - one engine for the whole app (service and settings preview share it);
  * - loaded only when needed, and unloaded after [IDLE_UNLOAD_MS] without speech to free ~200 MB;
- * - stock phrases ("Yes?", "On it.") are rendered once and stored on disk, so they play instantly
+ * - stock phrases ("Oui ?", "C'est parti.") are rendered once and stored on disk, so they play instantly
  *   even while the model is unloaded;
  * - longer text is made in pieces ([SpeechChunks]) while the pieces before play, so speech starts early;
  * - the pieces are sized to how fast this phone makes speech ([SpeechPacer]), so a slower phone
@@ -35,12 +35,12 @@ object Kokoro {
     private const val IDLE_UNLOAD_MS = 600_000L
     /** After a failed load, how long to use another voice before trying Kokoro again. */
     private const val RETRY_LOAD_MS = 60_000L
-    const val MODEL_URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-en-v0_19.tar.bz2"
+    const val MODEL_URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2"
     val STOCK_PHRASES = listOf(
-        "Yes?", "On it.", "Please unlock your phone and I'll get started.",
+        "Oui ?", "C'est parti.", "Déverrouille ton téléphone et je m'y mets.",
         // short replies to the most common instant commands, ready before they are needed
-        "Okay.", "Done.", "Going back.", "Home.", "Flashlight on.", "Flashlight off.", "Paused.", "Playing.",
-        "Sorry, I didn't catch that.",
+        "D'accord.", "C'est fait.", "Je reviens en arrière.", "Accueil.", "Lampe allumée.", "Lampe éteinte.", "En pause.", "Je joue.",
+        "Pardon, je n'ai pas compris.",
     ) + com.jarvis.assistant.persona.Persona.ALL_GREETINGS + com.jarvis.assistant.persona.Persona.ACKNOWLEDGEMENTS
 
     fun modelDir(context: Context) = File(context.filesDir, "kokoro")

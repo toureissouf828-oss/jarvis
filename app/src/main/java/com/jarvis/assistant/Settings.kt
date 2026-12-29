@@ -281,10 +281,10 @@ class Settings(context: Context) {
         get() = AiMode.parse(prefs.getString("ai_mode", null))
         set(v) = prefs.edit().putString("ai_mode", v.name).apply()
 
-    /** "en" = offline English recognizer; "hi" = Google recognizer in Hindi (also understands Hinglish). */
+    /** "fr" = offline French recognizer (default); "en" = Google recognizer in English; "hi" = Google recognizer in Hindi (also understands Hinglish). */
     var speechLanguage: String
-        get() = prefs.getString("speech_lang", "en") ?: "en"
-        set(v) = prefs.edit().putString("speech_lang", if (v == "hi") "hi" else "en").apply()
+        get() = prefs.getString("speech_lang", "fr") ?: "fr"
+        set(v) = prefs.edit().putString("speech_lang", if (v == "hi") "hi" else if (v == "en") "en" else "fr").apply()
 
     /** Ask before placing calls or sending messages. */
     var confirmSensitive: Boolean
@@ -399,17 +399,8 @@ val CLOUD_VOICES = listOf(
 
 data class KokoroVoice(val sid: Int, val name: String, val accent: String)
 
-/** Speakers in the kokoro-en-v0_19 model; sid is the model's speaker id. British male first: it suits Jarvis. */
+/** Speakers in the kokoro-int8-multi-lang-v1_0 model; sid is the model's speaker id.
+ *  The model has a single French voice: ff_siwis (sid 30). */
 val KOKORO_VOICES = listOf(
-    KokoroVoice(9, "George", "British male"),
-    KokoroVoice(10, "Lewis", "British male"),
-    KokoroVoice(7, "Emma", "British female"),
-    KokoroVoice(8, "Isabella", "British female"),
-    KokoroVoice(5, "Adam", "American male"),
-    KokoroVoice(6, "Michael", "American male"),
-    KokoroVoice(1, "Bella", "American female"),
-    KokoroVoice(2, "Nicole", "American female"),
-    KokoroVoice(3, "Sarah", "American female"),
-    KokoroVoice(4, "Sky", "American female"),
-    KokoroVoice(0, "Default", "American female"),
+    KokoroVoice(30, "Siwis", "French female"),
 )

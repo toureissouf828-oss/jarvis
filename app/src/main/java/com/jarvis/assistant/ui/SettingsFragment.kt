@@ -47,7 +47,7 @@ class SettingsFragment : Fragment() {
             showVoiceSection()
         }
         refreshers += Setup.bindRows(activity, ui.kokoroRow, listOf(Setup.Item.VOICE))
-        KOKORO_VOICES.forEach { ui.voiceChips.addChoice("${it.name} · ${if (it.accent.startsWith("British")) "UK" else "US"}", it.sid.toString()) }
+        KOKORO_VOICES.forEach { ui.voiceChips.addChoice("${it.name} · ${when { it.accent.startsWith("British") -> "UK"; it.accent.startsWith("French") -> "FR"; else -> "US" }}", it.sid.toString()) }
         ui.voiceChips.select(settings.kokoroSpeaker.toString())
         ui.voiceChips.setOnCheckedStateChangeListener { _, _ ->
             ui.voiceChips.selectedTag?.toIntOrNull()?.let {
@@ -112,7 +112,7 @@ class SettingsFragment : Fragment() {
     private fun editWakePhrase() {
         val field = EditText(requireContext()).apply {
             setSingleLine()
-            hint = "Hey Computer"
+            hint = "Hey Jarvis"
             setText(settings.customWakePhrase)
         }
         val dialog = AlertDialog.Builder(requireContext())

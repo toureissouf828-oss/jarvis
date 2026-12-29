@@ -2,20 +2,21 @@ package com.jarvis.assistant.agent
 
 /** Known navigation labels and explicit spoken affirmations for app-generated confirmation prompts. */
 object SensitiveActions {
-    const val MANUAL = "Please review and complete that action on your phone."
+    const val MANUAL = "Regarde et termine cette action toi-même sur ton téléphone."
     private val navigationLabels = setOf("search", "back", "home", "menu", "close", "next page", "previous page",
-        "खोजें", "वापस", "मेन्यू")
+        "खोजें", "वापस", "मेन्यू", "rechercher", "retour", "accueil", "fermer", "page suivante", "page précédente")
 
     fun canNavigate(label: String, editable: Boolean): Boolean =
         (editable && !needsConfirmation(label)) || label.trim().lowercase() in navigationLabels
 
     private val SENSITIVE = Regex(
-        """^\s*(send|call|dial|post|tweet|publish|share|reply|pay|transfer|place order|buy now|confirm payment|delete|submit)\b""",
+        """^\s*(send|call|dial|post|tweet|publish|share|reply|pay|transfer|place order|buy now|confirm payment|delete|submit|envoyer|appeler|composer|publier|partager|répondre|repondre|payer|transférer|transferer|acheter|supprimer|soumettre)\b""",
         RegexOption.IGNORE_CASE,
     )
     private val affirmative = setOf("yes", "yeah", "yep", "yup", "sure", "ok", "okay", "confirm", "confirmed",
         "go ahead", "yes go ahead", "yeah go ahead", "do it", "send it", "ok send it", "haan", "han", "ha",
-        "theek hai", "thik hai", "kar do", "bhej do", "हाँ", "हां", "ठीक है", "कर दो", "भेज दो", "हां कर दो")
+        "theek hai", "thik hai", "kar do", "bhej do", "हाँ", "हां", "ठीक है", "कर दो", "भेज दो", "हां कर दो",
+        "oui", "ouais", "d'accord", "vas-y", "envoie-le", "envoie le", "fais-le", "c'est bon", "oui vas-y", "oui envoie")
 
     /** True for a search box (by its id, hint or label), where Enter only searches. */
     fun isSearchField(node: android.view.accessibility.AccessibilityNodeInfo): Boolean {
@@ -26,7 +27,7 @@ object SensitiveActions {
 
     /** "search_edit_text", "Search YouTube", "खोजें": the field searches. */
     fun looksLikeSearch(text: String): Boolean = SEARCH.containsMatchIn(text)
-    private val SEARCH = Regex("""search|query|find|खोज""", RegexOption.IGNORE_CASE)
+    private val SEARCH = Regex("""search|query|find|rechercher|खोज""", RegexOption.IGNORE_CASE)
 
     /** True if tapping a control with this label sends, places or deletes something. */
     fun needsConfirmation(label: String): Boolean = label.isNotBlank() && SENSITIVE.containsMatchIn(label)

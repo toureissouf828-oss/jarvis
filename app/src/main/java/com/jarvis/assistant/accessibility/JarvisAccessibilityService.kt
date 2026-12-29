@@ -165,7 +165,7 @@ class JarvisAccessibilityService : AccessibilityService() {
     fun tap(id: Int, canAct: () -> Boolean, confirmed: Boolean = false): String {
         val node = element(id)
         val label = node.text?.toString()?.ifBlank { null } ?: node.contentDescription?.toString().orEmpty()
-        if (!canAct()) return "Task stopped."
+        if (!canAct()) return "Tâche arrêtée."
         if (node.isEditable) {
             return if (node.performAction(AccessibilityNodeInfo.ACTION_FOCUS) || node.performAction(AccessibilityNodeInfo.ACTION_CLICK))
                 "Tapped text field." else "Could not focus field."
@@ -229,7 +229,7 @@ class JarvisAccessibilityService : AccessibilityService() {
         try {
             android.os.Handler(mainLooper).post {
                 if (canAct() && review === pending) android.widget.Toast.makeText(this,
-                    "Review the screen and tap ${label.take(60).ifBlank { "the control" }} to continue.", android.widget.Toast.LENGTH_LONG).show()
+                    "Regarde l'écran et appuie sur ${label.take(60).ifBlank { "le contrôle" }} pour continuer.", android.widget.Toast.LENGTH_LONG).show()
             }
             val end = SystemClock.elapsedRealtime() + 30_000
             while (canAct() && SystemClock.elapsedRealtime() < end) {

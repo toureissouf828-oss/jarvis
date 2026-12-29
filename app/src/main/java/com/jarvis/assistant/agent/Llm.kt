@@ -57,13 +57,13 @@ interface ChatSession {
 object Llm {
     /** Sends a tiny request to check the address, key and model. Returns the reply text; throws on failure. */
     fun test(config: ProviderConfig): String {
-        val ping = ToolSpec("ping", "Reply received.", obj("ok" to bool("Always true."), required = listOf("ok")))
-        val turn = newSession(config, "You are being tested. Reply with the single word OK.", listOf(ping)).send("Say OK.", emptyList())
+        val ping = ToolSpec("ping", "Réponse reçue.", obj("ok" to bool("Toujours vrai."), required = listOf("ok")))
+        val turn = newSession(config, "Tu es en cours de test. Réponds avec le seul mot OK.", listOf(ping)).send("Dis OK.", emptyList())
         return turn.text.ifBlank { if (turn.toolCalls.isNotEmpty()) "OK (tool call)" else turn.stopNote ?: "OK" }
     }
 
     fun newSession(config: ProviderConfig, system: String, tools: List<ToolSpec>): ChatSession {
-        require(config.runtimeClient != null || Endpoints.secure(config.baseUrl)) { "Update this model to use HTTPS before connecting." }
+        require(config.runtimeClient != null || Endpoints.secure(config.baseUrl)) { "Mets à jour ce modèle pour utiliser HTTPS avant de te connecter." }
         return when (config.preset.kind) {
             ApiKind.ANTHROPIC -> AnthropicSession(config, system, tools)
             ApiKind.OPENAI_COMPATIBLE -> OpenAiCompatibleSession(config, system, tools)
