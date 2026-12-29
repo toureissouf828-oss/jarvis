@@ -39,10 +39,13 @@ object WakeModel {
     fun isInstalled(context: Context) = KEEP_FILES.all { File(dir(context), it).exists() }
 }
 
-/** Offline English speech recognition for commands (Kroko streaming zipformer, ~70 MB). */
+/** Offline French speech recognition for commands (streaming zipformer, ~380 MB download, int8 kept). */
 object SpeechModel {
-    const val URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06.tar.bz2"
-    val KEEP_FILES = setOf("encoder.onnx", "decoder.onnx", "joiner.onnx", "tokens.txt")
+    const val URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-fr-2023-04-14.tar.bz2"
+    const val ENCODER = "encoder-epoch-29-avg-9-with-averaged-model.int8.onnx"
+    const val DECODER = "decoder-epoch-29-avg-9-with-averaged-model.onnx"
+    const val JOINER = "joiner-epoch-29-avg-9-with-averaged-model.int8.onnx"
+    val KEEP_FILES = setOf(ENCODER, DECODER, JOINER, "tokens.txt")
     fun dir(context: Context) = File(context.filesDir, "asr")
     fun isInstalled(context: Context) = KEEP_FILES.all { File(dir(context), it).exists() }
 }
@@ -195,9 +198,9 @@ class VoiceInput(private val context: Context, private val onWake: () -> Unit) {
                             featConfig = FeatureConfig(sampleRate = SAMPLE_RATE, featureDim = 80),
                             modelConfig = OnlineModelConfig(
                                 transducer = OnlineTransducerModelConfig(
-                                    encoder = File(dir, "encoder.onnx").absolutePath,
-                                    decoder = File(dir, "decoder.onnx").absolutePath,
-                                    joiner = File(dir, "joiner.onnx").absolutePath,
+                                    encoder = File(dir, SpeechModel.ENCODER).absolutePath,
+                                    decoder = File(dir, SpeechModel.DECODER).absolutePath,
+                                    joiner = File(dir, SpeechModel.JOINER).absolutePath,
                                 ),
                                 tokens = File(dir, "tokens.txt").absolutePath,
                                 numThreads = 2,
