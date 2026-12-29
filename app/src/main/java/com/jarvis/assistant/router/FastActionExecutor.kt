@@ -364,7 +364,6 @@ class FastActionExecutor(
             .putExtra(AlarmClock.EXTRA_MESSAGE, "Jarvis")
             .putExtra(AlarmClock.EXTRA_SKIP_UI, true)
         val ok = startIntent(intent)
-        val h12 = if (cmd.hour % 12 == 0) 12 else cmd.hour % 12
         val label = "%d h %02d".format(cmd.hour, cmd.minute)
         return Result(true, ok, if (ok) "J'ai demandé à ton appli d'horloge de régler une alarme pour $label." else "Je n'ai pas trouvé d'appli d'horloge pour régler l'alarme.")
     }

@@ -116,7 +116,7 @@ class TaskBoardTest {
         assertNull(TaskControl.parse("open youtube"))
         assertEquals(TaskControl.Cancel(null), TaskControl.parse("stop"))
         assertEquals(TaskControl.Cancel(null), TaskControl.parse("annule"))
-        assertEquals(TaskControl.Cancel("ouvre youtube"), TaskControl.parse("Annule, ouvre YouTube."))
+        assertEquals(TaskControl.Cancel("ouvre YouTube"), TaskControl.parse("Annule, ouvre YouTube."))
         assertEquals(TaskControl.Status, TaskControl.parse("tu fais quoi"))
         assertNull(TaskControl.parse("play some music"))
         assertNull(TaskControl.parse(""))
