@@ -130,7 +130,7 @@ class CloudVoiceTest {
         server.enqueue(MockResponse().setResponseCode(401).setBody("""{"error":{"message":"Incorrect API key provided"}}"""))
         val (done, failed) = speak(CloudVoiceConfig("openai", "wrong", "gpt-4o-mini-tts", "onyx", com.jarvis.assistant.CLOUD_VOICES.first { it.id == "openai" }.defaultBaseUrl))
         assertFalse(done)
-        assertTrue(failed!!, "check the API key" in failed && "Incorrect API key" in failed)
+        assertTrue(failed!!, "vérifie la clé API" in failed && "Incorrect API key" in failed)
     }
 
     @Test
@@ -145,7 +145,7 @@ class CloudVoiceTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1600))
 
         assertEquals(1, failures.size)
-        assertTrue(failures.single().contains("didn't send audio"))
+        assertTrue(failures.single().contains("pas envoyé l'audio"))
         assertEquals(voice.lastError, failures.single())
         // A fresh request can use the worker immediately after cancellation.
         server.enqueue(MockResponse().setBody(pcm()))
@@ -161,7 +161,7 @@ class CloudVoiceTest {
         server.enqueue(MockResponse().setBody(Buffer().writeByte(1)))
         val (done, error) = speak(CloudVoiceConfig("custom", "", "tts-1", "alloy", url()))
         assertFalse(done)
-        assertTrue(error.orEmpty().contains("returned no audio"))
+        assertTrue(error.orEmpty().contains("renvoyé aucun audio"))
     }
 
     @Test

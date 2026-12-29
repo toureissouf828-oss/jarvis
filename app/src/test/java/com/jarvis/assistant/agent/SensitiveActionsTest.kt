@@ -30,7 +30,7 @@ class SensitiveActionsTest {
     @Test fun phoneControlCanSearchAndAsksBeforeSending() {
         val prompt = PhoneAgent.staticPrompt(onPhone = false, confirmSensitive = true)
         assertTrue(prompt.contains("press_enter true"))
-        assertTrue(prompt.contains("use ask_user to confirm the recipient"))
+        assertTrue(prompt.contains("utilise ask_user pour confirmer le destinataire"))
         assertFalse(PhoneAgent.staticPrompt(onPhone = true, confirmSensitive = false).contains("confirm the recipient"))
     }
 }
