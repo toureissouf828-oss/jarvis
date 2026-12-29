@@ -42,6 +42,7 @@ object WakeModel {
 /** Offline French speech recognition for commands (streaming zipformer, ~380 MB download, int8 kept). */
 object SpeechModel {
     const val URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-fr-2023-04-14.tar.bz2"
+    // ~380 MB download: the app fetches it over Wi-Fi on first launch.
     const val ENCODER = "encoder-epoch-29-avg-9-with-averaged-model.int8.onnx"
     const val DECODER = "decoder-epoch-29-avg-9-with-averaged-model.onnx"
     const val JOINER = "joiner-epoch-29-avg-9-with-averaged-model.int8.onnx"
